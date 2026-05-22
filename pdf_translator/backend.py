@@ -1,14 +1,14 @@
 from flask import Flask, request, send_file
 from celery import Celery, Task
 from celery.result import AsyncResult
-from pdf2zh import translate_stream
+from pdf_translator import translate_stream
 import tqdm
 import json
 import io
-from pdf2zh.doclayout import ModelInstance
-from pdf2zh.config import ConfigManager
+from pdf_translator.doclayout import ModelInstance
+from pdf_translator.config import ConfigManager
 
-flask_app = Flask("pdf2zh")
+flask_app = Flask("pdf_translator")
 flask_app.config.from_mapping(
     CELERY=dict(
         broker_url=ConfigManager.get("CELERY_BROKER", "redis://127.0.0.1:6379/0"),

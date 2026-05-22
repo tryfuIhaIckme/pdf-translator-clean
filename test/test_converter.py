@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import Mock, patch, MagicMock
 from pdfminer.layout import LTPage, LTChar, LTLine
 from pdfminer.pdfinterp import PDFResourceManager
-from pdf2zh.converter import PDFConverterEx, TranslateConverter
+from pdf_translator.converter import PDFConverterEx, TranslateConverter
 
 
 class TestPDFConverterEx(unittest.TestCase):
@@ -58,7 +58,7 @@ class TestTranslateConverter(unittest.TestCase):
         self.assertEqual(self.converter.translator.lang_in, "en")
         self.assertEqual(self.converter.translator.lang_out, "zh-CN")
 
-    @patch("pdf2zh.converter.TranslateConverter.receive_layout")
+    @patch("pdf_translator.converter.TranslateConverter.receive_layout")
     def test_receive_layout(self, mock_receive_layout):
         mock_page = LTPage(1, (0, 0, 100, 200))
         mock_font = Mock()

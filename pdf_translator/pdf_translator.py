@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""A command line tool for extracting text and images from PDF and
-output it to plain text, html, xml or tags.
-"""
+"""Инструмент командной строки для перевода PDF файлов с сохранением их оригинального макета."""
 
 from __future__ import annotations
 
@@ -11,12 +9,12 @@ import sys
 from string import Template
 from typing import List, Optional
 
-from pdf2zh import __version__, log
-from pdf2zh.high_level import translate, download_remote_fonts
-from pdf2zh.doclayout import OnnxModel, ModelInstance
+from pdf_translator import __version__, log
+from pdf_translator.high_level import translate, download_remote_fonts
+from pdf_translator.doclayout import OnnxModel, ModelInstance
 import os
 
-from pdf2zh.config import ConfigManager
+from pdf_translator.config import ConfigManager
 from babeldoc.translation_config import TranslationConfig as YadtConfig
 from babeldoc.high_level import async_translate as yadt_translate
 from babeldoc.high_level import init as yadt_init
@@ -32,20 +30,20 @@ def create_parser() -> argparse.ArgumentParser:
         type=str,
         default=None,
         nargs="*",
-        help="One or more paths to PDF files.",
+        help="Один или несколько путей к PDF файлам.",
     )
     parser.add_argument(
         "--version",
         "-v",
         action="version",
-        version=f"pdf2zh v{__version__}",
+        version=f"pdf_translator v{__version__}",
     )
     parser.add_argument(
         "--debug",
         "-d",
         default=False,
         action="store_true",
-        help="Use debug logging level.",
+        help="Использовать уровень логирования debug.",
     )
     parse_params = parser.add_argument_group(
         "Parser",
@@ -55,7 +53,7 @@ def create_parser() -> argparse.ArgumentParser:
         "--pages",
         "-p",
         type=str,
-        help="The list of page numbers to parse.",
+        help="Список номеров страниц для обработки.",
     )
     parse_params.add_argument(
         "--vfont",
@@ -76,46 +74,46 @@ def create_parser() -> argparse.ArgumentParser:
         "-li",
         type=str,
         default="en",
-        help="The code of source language.",
+        help="Код исходного языка.",
     )
     parse_params.add_argument(
         "--lang-out",
         "-lo",
         type=str,
         default="zh",
-        help="The code of target language.",
+        help="Код целевого языка.",
     )
     parse_params.add_argument(
         "--service",
         "-s",
         type=str,
         default="google",
-        help="The service to use for translation.",
+        help="Сервис для перевода.",
     )
     parse_params.add_argument(
         "--output",
         "-o",
         type=str,
         default="",
-        help="Output directory for files.",
+        help="Папка для сохранения файлов.",
     )
     parse_params.add_argument(
         "--thread",
         "-t",
         type=int,
         default=4,
-        help="The number of threads to execute translation.",
+        help="Количество потоков для перевода.",
     )
     parse_params.add_argument(
         "--interactive",
         "-i",
         action="store_true",
-        help="Interact with GUI.",
+        help="Запустить интерактивный графический интерфейс.",
     )
     parse_params.add_argument(
         "--share",
         action="store_true",
-        help="Enable Gradio Share",
+        help="Включить публичную ссылку Gradio (Share)",
     )
     parse_params.add_argument(
         "--flask",
@@ -143,7 +141,7 @@ def create_parser() -> argparse.ArgumentParser:
         "--compatible",
         "-cp",
         action="store_true",
-        help="Convert the PDF file into PDF/A format to improve compatibility.",
+        help="Конвертировать PDF файл в формат PDF/A для улучшения совместимости.",
     )
 
     parse_params.add_argument(
@@ -161,7 +159,7 @@ def create_parser() -> argparse.ArgumentParser:
     parse_params.add_argument(
         "--dir",
         action="store_true",
-        help="translate directory.",
+        help="Перевести все файлы в директории.",
     )
 
     parse_params.add_argument(
@@ -188,7 +186,7 @@ def create_parser() -> argparse.ArgumentParser:
     parse_params.add_argument(
         "--ignore-cache",
         action="store_true",
-        help="Ignore cache and force retranslation.",
+        help="Игнорировать кэш и принудительно перевести заново.",
     )
 
     return parser
@@ -213,10 +211,10 @@ def parse_args(args: Optional[List[str]]) -> argparse.Namespace:
 
 def find_all_files_in_directory(directory_path):
     """
-    Recursively search all PDF files in the given directory and return their paths as a list.
+    Рекурсивно ищет все PDF файлы в указанной директории и возвращает список их путей.
 
-    :param directory_path: str, the path to the directory to search
-    :return: list of PDF file paths
+    :param directory_path: str, путь к директории для поиска
+    :return: список путей к PDF файлам
     """
     # Check if the provided path is a directory
     if not os.path.isdir(directory_path):
@@ -264,7 +262,7 @@ def main(args: Optional[List[str]] = None) -> int:
         ModelInstance.value = OnnxModel.load_available()
 
     if parsed_args.interactive:
-        from pdf2zh.gui import setup_gui
+        from pdf_translator.gui import setup_gui
 
         if parsed_args.serverport:
             setup_gui(
@@ -275,13 +273,13 @@ def main(args: Optional[List[str]] = None) -> int:
         return 0
 
     if parsed_args.flask:
-        from pdf2zh.backend import flask_app
+        from pdf_translator.backend import flask_app
 
         flask_app.run(port=11008)
         return 0
 
     if parsed_args.celery:
-        from pdf2zh.backend import celery_app
+        from pdf_translator.backend import celery_app
 
         celery_app.start(argv=sys.argv[2:])
         return 0
@@ -338,7 +336,7 @@ def yadt_main(parsed_args) -> int:
         except Exception:
             raise ValueError("prompt error.")
 
-    from pdf2zh.translator import (
+    from pdf_translator.translator import (
         AzureOpenAITranslator,
         GoogleTranslator,
         BingTranslator,

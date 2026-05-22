@@ -15,11 +15,11 @@ from gradio_pdf import PDF
 from string import Template
 import logging
 
-from pdf2zh import __version__
-from pdf2zh.high_level import translate
-from pdf2zh.doclayout import ModelInstance
-from pdf2zh.config import ConfigManager
-from pdf2zh.translator import (
+from pdf_translator import __version__
+from pdf_translator.high_level import translate
+from pdf_translator.doclayout import ModelInstance
+from pdf_translator.config import ConfigManager
+from pdf_translator.translator import (
     AnythingLLMTranslator,
     AzureOpenAITranslator,
     AzureTranslator,
@@ -255,7 +255,7 @@ def translate_file(
 
     progress(0, desc="Starting translation...")
 
-    output = Path("pdf2zh_files")
+    output = Path("pdf_translator_files")
     output.mkdir(parents=True, exist_ok=True)
 
     if file_type == "File":
@@ -367,7 +367,7 @@ def babeldoc_translate_file(**kwargs):
     else:
         prompt = None
 
-    from pdf2zh.translator import (
+    from pdf_translator.translator import (
         AzureOpenAITranslator,
         OpenAITranslator,
         ZhipuTranslator,
@@ -551,7 +551,7 @@ from babeldoc import __version__ as babeldoc_version
 tech_details_string = f"""
                     <summary>Technical details</summary>
                     - GitHub:
-                    - pdf2zh Version: {__version__} <br>
+                    - pdf_translator Version: {__version__} <br>
                 """
 cancellation_event_map = {}
 

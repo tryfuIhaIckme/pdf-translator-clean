@@ -31,8 +31,8 @@ except ImportError:
     )
     NLLB_AVAILABLE = False
 
-from pdf2zh.cache import TranslationCache
-from pdf2zh.config import ConfigManager
+from pdf_translator.cache import TranslationCache
+from pdf_translator.config import ConfigManager
 
 
 from tenacity import retry, retry_if_exception_type

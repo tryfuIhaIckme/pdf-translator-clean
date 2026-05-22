@@ -1,10 +1,10 @@
 # Interact with GUI
 
-This subfolder provides the GUI mode of `pdf2zh`.
+This subfolder provides the GUI mode of `pdf-translator`.
 
 ## Usage
 
-1. Run `pdf2zh -i`
+1. Run `pdf-translator -i`
 
 2. Drop the PDF file into the window and click `Translate`.
 

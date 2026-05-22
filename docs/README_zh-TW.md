@@ -8,12 +8,12 @@
 
 <p>
   <!-- PyPI -->
-  <a href="https://pypi.org/project/pdf2zh/">
-    <img src="https://img.shields.io/pypi/v/pdf2zh"/></a>
-  <a href="https://pepy.tech/projects/pdf2zh">
-    <img src="https://static.pepy.tech/badge/pdf2zh"></a>
-  <a href="https://hub.docker.com/repository/docker/byaidu/pdf2zh">
-    <img src="https://img.shields.io/docker/pulls/byaidu/pdf2zh"></a>
+  <a href="https://pypi.org/project/pdf-translator/">
+    <img src="https://img.shields.io/pypi/v/pdf-translator"/></a>
+  <a href="https://pepy.tech/projects/pdf-translator">
+    <img src="https://static.pepy.tech/badge/pdf-translator"></a>
+  <a href="https://hub.docker.com/repository/docker/byaidu/pdf-translator">
+    <img src="https://img.shields.io/docker/pulls/byaidu/pdf-translator"></a>
   <!-- License -->
   <a href="./LICENSE">
     <img src="https://img.shields.io/github/license/Byaidu/PDFMathTranslate"/></a>
@@ -64,9 +64,9 @@
 
 <h2 id="demo">線上示範 🌟</h2>
 
-### 免費服務 (<https://pdf2zh.com/>)
+### 免費服務 (<https://pdf-translator.com/>)
 
-你可以立即嘗試 [免費公共服務](https://pdf2zh.com/) 而無需安裝
+你可以立即嘗試 [免費公共服務](https://pdf-translator.com/) 而無需安裝
 
 ### 線上示範
 
@@ -77,7 +77,7 @@
 
 我們提供了四種使用此專案的方法：[命令列工具](#cmd)、[便攜式安裝](#portable)、[圖形使用者介面](#gui) 與 [容器化部署](#docker)。
 
-pdf2zh 在執行時需要額外下載模型（`wybxc/DocLayout-YOLO-DocStructBench-onnx`），該模型也可在魔搭（ModelScope）上取得。如果在啟動時下載該模型時遇到問題，請使用如下環境變數：
+pdf-translator 在執行時需要額外下載模型（`wybxc/DocLayout-YOLO-DocStructBench-onnx`），該模型也可在魔搭（ModelScope）上取得。如果在啟動時下載該模型時遇到問題，請使用如下環境變數：
 ```shell
 set HF_ENDPOINT=https://hf-mirror.com
 ```
@@ -88,13 +88,13 @@ set HF_ENDPOINT=https://hf-mirror.com
 2. 安裝此程式：
 
    ```bash
-   pip install pdf2zh
+   pip install pdf-translator
    ```
 
 3. 執行翻譯，生成檔案位於 [目前工作目錄](https://chatgpt.com/share/6745ed36-9acc-800e-8a90-59204bd13444)：
 
    ```bash
-   pdf2zh document.pdf
+   pdf-translator document.pdf
    ```
 
 <h3 id="portable">方法二、便攜式安裝</h3>
@@ -109,13 +109,13 @@ set HF_ENDPOINT=https://hf-mirror.com
 2. 安裝此程式：
 
    ```bash
-   pip install pdf2zh
+   pip install pdf-translator
    ```
 
 3. 在瀏覽器中啟動使用：
 
    ```bash
-   pdf2zh -i
+   pdf-translator -i
    ```
 
 4. 如果您的瀏覽器沒有自動開啟並跳轉，請手動在瀏覽器開啟：
@@ -133,8 +133,8 @@ set HF_ENDPOINT=https://hf-mirror.com
 1. 拉取 Docker 映像檔並執行：
 
    ```bash
-   docker pull byaidu/pdf2zh
-   docker run -d -p 7860:7860 byaidu/pdf2zh
+   docker pull byaidu/pdf-translator
+   docker run -d -p 7860:7860 byaidu/pdf-translator
    ```
 
 2. 透過瀏覽器開啟：
@@ -166,35 +166,35 @@ set HF_ENDPOINT=https://hf-mirror.com
 
 | Option    | 功能 | 範例 |
 | -------- | ------- |------- |
-| files | 本機檔案 |  `pdf2zh ~/local.pdf` |
-| links | 線上檔案 |  `pdf2zh http://arxiv.org/paper.pdf` |
-| `-i`  | [進入圖形介面](#gui) |  `pdf2zh -i` |
-| `-p`  | [僅翻譯部分文件](#partial) |  `pdf2zh example.pdf -p 1` |
-| `-li` | [原文語言](#language) |  `pdf2zh example.pdf -li en` |
-| `-lo` | [目標語言](#language) |  `pdf2zh example.pdf -lo zh` |
-| `-s`  | [指定翻譯服務](#services) |  `pdf2zh example.pdf -s deepl` |
-| `-t`  | [多執行緒](#threads) | `pdf2zh example.pdf -t 1` |
-| `-o`  | 輸出目錄 | `pdf2zh example.pdf -o output` |
-| `-f`, `-c` | [例外規則](#exceptions) | `pdf2zh example.pdf -f "(MS.*)"` |
-| `--share` | [獲取 gradio 公開連結] | `pdf2zh -i --share` |
-| `--authorized` | [[添加網頁認證及自訂認證頁面](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.)] | `pdf2zh -i --authorized users.txt [auth.html]` |
-| `--prompt` | [使用自訂的大模型 Prompt] | `pdf2zh --prompt [prompt.txt]` |
-| `--onnx` | [使用自訂的 DocLayout-YOLO ONNX 模型] | `pdf2zh --onnx [onnx/model/path]` |
-| `--serverport` | [自訂 WebUI 埠號] | `pdf2zh --serverport 7860` |
-| `--dir` | [資料夾翻譯] | `pdf2zh --dir /path/to/translate/` |
+| files | 本機檔案 |  `pdf-translator ~/local.pdf` |
+| links | 線上檔案 |  `pdf-translator http://arxiv.org/paper.pdf` |
+| `-i`  | [進入圖形介面](#gui) |  `pdf-translator -i` |
+| `-p`  | [僅翻譯部分文件](#partial) |  `pdf-translator example.pdf -p 1` |
+| `-li` | [原文語言](#language) |  `pdf-translator example.pdf -li en` |
+| `-lo` | [目標語言](#language) |  `pdf-translator example.pdf -lo zh` |
+| `-s`  | [指定翻譯服務](#services) |  `pdf-translator example.pdf -s deepl` |
+| `-t`  | [多執行緒](#threads) | `pdf-translator example.pdf -t 1` |
+| `-o`  | 輸出目錄 | `pdf-translator example.pdf -o output` |
+| `-f`, `-c` | [例外規則](#exceptions) | `pdf-translator example.pdf -f "(MS.*)"` |
+| `--share` | [獲取 gradio 公開連結] | `pdf-translator -i --share` |
+| `--authorized` | [[添加網頁認證及自訂認證頁面](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.)] | `pdf-translator -i --authorized users.txt [auth.html]` |
+| `--prompt` | [使用自訂的大模型 Prompt] | `pdf-translator --prompt [prompt.txt]` |
+| `--onnx` | [使用自訂的 DocLayout-YOLO ONNX 模型] | `pdf-translator --onnx [onnx/model/path]` |
+| `--serverport` | [自訂 WebUI 埠號] | `pdf-translator --serverport 7860` |
+| `--dir` | [資料夾翻譯] | `pdf-translator --dir /path/to/translate/` |
 
 <h3 id="partial">全文或部分文件翻譯</h3>
 
 - **全文翻譯**
 
 ```bash
-pdf2zh example.pdf
+pdf-translator example.pdf
 ```
 
 - **部分翻譯**
 
 ```bash
-pdf2zh example.pdf -p 1-3,5
+pdf-translator example.pdf -p 1-3,5
 ```
 
 <h3 id="language">指定原文語言與目標語言</h3>
@@ -202,7 +202,7 @@ pdf2zh example.pdf -p 1-3,5
 可參考 [Google 語言代碼](https://developers.google.com/admin-sdk/directory/v1/languages)、[DeepL 語言代碼](https://developers.deepl.com/docs/resources/supported-languages)
 
 ```bash
-pdf2zh example.pdf -li en -lo ja
+pdf-translator example.pdf -li en -lo ja
 ```
 
 <h3 id="services">使用不同的翻譯服務</h3>
@@ -236,14 +236,14 @@ pdf2zh example.pdf -li en -lo ja
 使用 `-s service` 或 `-s service:model` 指定翻譯服務：
 
 ```bash
-pdf2zh example.pdf -s openai:gpt-4o-mini
+pdf-translator example.pdf -s openai:gpt-4o-mini
 ```
 
 或使用環境變數指定模型：
 
 ```bash
 set OPENAI_MODEL=gpt-4o-mini
-pdf2zh example.pdf -s openai
+pdf-translator example.pdf -s openai
 ```
 
 <h3 id="exceptions">指定例外規則</h3>
@@ -251,13 +251,13 @@ pdf2zh example.pdf -s openai
 使用正則表達式指定需要保留的公式字體與字元：
 
 ```bash
-pdf2zh example.pdf -f "(CM[^RT].*|MS.*|.*Ital)" -c "(\(|\||\)|\+|=|\d|[\u0080-\ufaff])"
+pdf-translator example.pdf -f "(CM[^RT].*|MS.*|.*Ital)" -c "(\(|\||\)|\+|=|\d|[\u0080-\ufaff])"
 ```
 
 預設保留 `Latex`, `Mono`, `Code`, `Italic`, `Symbol` 以及 `Math` 字體：
 
 ```bash
-pdf2zh example.pdf -f "(CM[^R]|MS.M|XY|MT|BL|RM|EU|LA|RS|LINE|LCIRCLE|TeX-|rsfs|txsy|wasy|stmary|.*Mono|.*Code|.*Ital|.*Sym|.*Math)"
+pdf-translator example.pdf -f "(CM[^R]|MS.M|XY|MT|BL|RM|EU|LA|RS|LINE|LCIRCLE|TeX-|rsfs|txsy|wasy|stmary|.*Mono|.*Code|.*Ital|.*Sym|.*Math)"
 ```
 
 <h3 id="threads">指定執行緒數量</h3>
@@ -265,7 +265,7 @@ pdf2zh example.pdf -f "(CM[^R]|MS.M|XY|MT|BL|RM|EU|LA|RS|LINE|LCIRCLE|TeX-|rsfs|
 使用 `-t` 參數指定翻譯使用的執行緒數量：
 
 ```bash
-pdf2zh example.pdf -t 1
+pdf-translator example.pdf -t 1
 ```
 
 <h3 id="prompt">自訂大模型 Prompt</h3>
@@ -273,7 +273,7 @@ pdf2zh example.pdf -t 1
 使用 `--prompt` 指定在使用大模型翻譯時所採用的 Prompt 檔案。
 
 ```bash
-pdf2zh example.pdf -pr prompt.txt
+pdf-translator example.pdf -pr prompt.txt
 ```
 
 範例 `prompt.txt` 檔案內容：
@@ -303,7 +303,7 @@ pdf2zh example.pdf -pr prompt.txt
 ### Python
 
 ```python
-from pdf2zh import translate, translate_stream
+from pdf-translator import translate, translate_stream
 
 params = {"lang_in": "en", "lang_out": "zh", "service": "google", "thread": 4}
 file_mono, file_dual = translate(files=["example.pdf"], **params)[0]
@@ -314,9 +314,9 @@ with open("example.pdf", "rb") as f:
 ### HTTP
 
 ```bash
-pip install pdf2zh[backend]
-pdf2zh --flask
-pdf2zh --celery worker
+pip install pdf-translator[backend]
+pdf-translator --flask
+pdf-translator --celery worker
 ```
 
 ```bash

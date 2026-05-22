@@ -1,5 +1,5 @@
 import unittest
-from pdf2zh import cache
+from pdf_translator import cache
 import threading
 import multiprocessing
 import random

@@ -1,4 +1,4 @@
-"""Functions that can be used for the most common use-cases for pdf2zh.six"""
+"""Functions that can be used for the most common use-cases for pdf_translator.six"""
 
 import asyncio
 import io
@@ -22,11 +22,11 @@ from pdfminer.pdfpage import PDFPage
 from pdfminer.pdfparser import PDFParser
 from pymupdf import Document, Font
 
-from pdf2zh.converter import TranslateConverter
-from pdf2zh.doclayout import OnnxModel
-from pdf2zh.pdfinterp import PDFPageInterpreterEx
+from pdf_translator.converter import TranslateConverter
+from pdf_translator.doclayout import OnnxModel
+from pdf_translator.pdfinterp import PDFPageInterpreterEx
 
-from pdf2zh.config import ConfigManager
+from pdf_translator.config import ConfigManager
 from babeldoc.assets.assets import get_font_and_metadata
 
 NOTO_NAME = "noto"

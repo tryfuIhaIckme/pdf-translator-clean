@@ -8,12 +8,12 @@
 
 <p>
   <!-- PyPI -->
-  <a href="https://pypi.org/project/pdf2zh/">
-    <img src="https://img.shields.io/pypi/v/pdf2zh"/></a>
-  <a href="https://pepy.tech/projects/pdf2zh">
-    <img src="https://static.pepy.tech/badge/pdf2zh"></a>
-  <a href="https://hub.docker.com/repository/docker/byaidu/pdf2zh">
-    <img src="https://img.shields.io/docker/pulls/byaidu/pdf2zh"></a>
+  <a href="https://pypi.org/project/pdf-translator/">
+    <img src="https://img.shields.io/pypi/v/pdf-translator"/></a>
+  <a href="https://pepy.tech/projects/pdf-translator">
+    <img src="https://static.pepy.tech/badge/pdf-translator"></a>
+  <a href="https://hub.docker.com/repository/docker/byaidu/pdf-translator">
+    <img src="https://img.shields.io/docker/pulls/byaidu/pdf-translator"></a>
   <!-- License -->
   <a href="./LICENSE">
     <img src="https://img.shields.io/github/license/Byaidu/PDFMathTranslate"/></a>
@@ -61,9 +61,9 @@
 
 <h2 id="demo">公共サービス 🌟</h2>
 
-### 無料サービス (<https://pdf2zh.com/>)
+### 無料サービス (<https://pdf-translator.com/>)
 
-インストールなしで [公共サービス](https://pdf2zh.com/) をオンラインで試すことができます。  
+インストールなしで [公共サービス](https://pdf-translator.com/) をオンラインで試すことができます。  
 
 ### デモ
 
@@ -74,7 +74,7 @@
 
 このプロジェクトを使用するための4つの方法を提供しています：[コマンドライン](#cmd)、[ポータブル](#portable)、[GUI](#gui)、および [Docker](#docker)。
 
-pdf2zhの実行には追加モデル（`wybxc/DocLayout-YOLO-DocStructBench-onnx`）が必要です。このモデルはModelScopeでも見つけることができます。起動時にこのモデルのダウンロードに問題がある場合は、以下の環境変数を使用してください：
+pdf-translatorの実行には追加モデル（`wybxc/DocLayout-YOLO-DocStructBench-onnx`）が必要です。このモデルはModelScopeでも見つけることができます。起動時にこのモデルのダウンロードに問題がある場合は、以下の環境変数を使用してください：
 
 ```shell
 set HF_ENDPOINT=https://hf-mirror.com
@@ -91,13 +91,13 @@ $env:HF_ENDPOINT = https://hf-mirror.com
   2. パッケージをインストールします：
 
       ```bash
-      pip install pdf2zh
+      pip install pdf-translator
       ```
 
   3. 翻訳を実行し、[現在の作業ディレクトリ](https://chatgpt.com/share/6745ed36-9acc-800e-8a90-59204bd13444) にファイルを生成します：
 
       ```bash
-      pdf2zh document.pdf
+      pdf-translator document.pdf
       ```
 
 <h3 id="portable">方法2. ポータブル</h3>
@@ -112,13 +112,13 @@ Python環境を事前にインストールする必要はありません
 2. パッケージをインストールします：
 
       ```bash
-      pip install pdf2zh
+      pip install pdf-translator
       ```
 
 3. ブラウザで使用を開始します：
 
       ```bash
-      pdf2zh -i
+      pdf-translator -i
       ```
 
 4. ブラウザが自動的に起動しない場合は、次のURLを開きます：
@@ -136,8 +136,8 @@ Python環境を事前にインストールする必要はありません
 1. プルして実行します：
 
     ```bash
-    docker pull byaidu/pdf2zh
-    docker run -d -p 7860:7860 byaidu/pdf2zh
+    docker pull byaidu/pdf-translator
+    docker run -d -p 7860:7860 byaidu/pdf-translator
     ```
 
 2. ブラウザで開きます：
@@ -170,37 +170,37 @@ Python環境を事前にインストールする必要はありません
 
 | オプション    | 機能 | 例 |
 | -------- | ------- |------- |
-| files | ローカルファイル |  `pdf2zh ~/local.pdf` |
-| links | オンラインファイル |  `pdf2zh http://arxiv.org/paper.pdf` |
-| `-i`  | [GUIに入る](#gui) |  `pdf2zh -i` |
-| `-p`  | [部分的なドキュメント翻訳](#partial) |  `pdf2zh example.pdf -p 1` |
-| `-li` | [ソース言語](#languages) |  `pdf2zh example.pdf -li en` |
-| `-lo` | [ターゲット言語](#languages) |  `pdf2zh example.pdf -lo zh` |
-| `-s`  | [翻訳サービス](#services) |  `pdf2zh example.pdf -s deepl` |
-| `-t`  | [マルチスレッド](#threads) | `pdf2zh example.pdf -t 1` |
-| `-o`  | 出力ディレクトリ | `pdf2zh example.pdf -o output` |
-| `-f`, `-c` | [例外](#exceptions) | `pdf2zh example.pdf -f "(MS.*)"` |
-| `--share` | [gradio公開リンクを取得] | `pdf2zh -i --share` |
-| `--authorized` | [[ウェブ認証とカスタム認証ページの追加](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.)] | `pdf2zh -i --authorized users.txt [auth.html]` |
-| `--prompt` | [カスタムビッグモデルのプロンプトを使用する] | `pdf2zh --prompt [prompt.txt]` |
-| `--onnx` | [カスタムDocLayout-YOLO ONNXモデルの使用] | `pdf2zh --onnx [onnx/model/path]` |
-| `--serverport` | [カスタムWebUIポートを使用する] | `pdf2zh --serverport 7860` |
-| `--dir` | [batch translate] | `pdf2zh --dir /path/to/translate/` |
-| `--config` | [configuration file](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.md#cofig) | `pdf2zh --config /path/to/config/config.json` |
-| `--serverport` | [custom gradio server port] | `pdf2zh --serverport 7860` |
+| files | ローカルファイル |  `pdf-translator ~/local.pdf` |
+| links | オンラインファイル |  `pdf-translator http://arxiv.org/paper.pdf` |
+| `-i`  | [GUIに入る](#gui) |  `pdf-translator -i` |
+| `-p`  | [部分的なドキュメント翻訳](#partial) |  `pdf-translator example.pdf -p 1` |
+| `-li` | [ソース言語](#languages) |  `pdf-translator example.pdf -li en` |
+| `-lo` | [ターゲット言語](#languages) |  `pdf-translator example.pdf -lo zh` |
+| `-s`  | [翻訳サービス](#services) |  `pdf-translator example.pdf -s deepl` |
+| `-t`  | [マルチスレッド](#threads) | `pdf-translator example.pdf -t 1` |
+| `-o`  | 出力ディレクトリ | `pdf-translator example.pdf -o output` |
+| `-f`, `-c` | [例外](#exceptions) | `pdf-translator example.pdf -f "(MS.*)"` |
+| `--share` | [gradio公開リンクを取得] | `pdf-translator -i --share` |
+| `--authorized` | [[ウェブ認証とカスタム認証ページの追加](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.)] | `pdf-translator -i --authorized users.txt [auth.html]` |
+| `--prompt` | [カスタムビッグモデルのプロンプトを使用する] | `pdf-translator --prompt [prompt.txt]` |
+| `--onnx` | [カスタムDocLayout-YOLO ONNXモデルの使用] | `pdf-translator --onnx [onnx/model/path]` |
+| `--serverport` | [カスタムWebUIポートを使用する] | `pdf-translator --serverport 7860` |
+| `--dir` | [batch translate] | `pdf-translator --dir /path/to/translate/` |
+| `--config` | [configuration file](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.md#cofig) | `pdf-translator --config /path/to/config/config.json` |
+| `--serverport` | [custom gradio server port] | `pdf-translator --serverport 7860` |
 
 <h3 id="partial">全文または部分的なドキュメント翻訳</h3>
 
 - **全文翻訳**
 
 ```bash
-pdf2zh example.pdf
+pdf-translator example.pdf
 ```
 
 - **部分翻訳**
 
 ```bash
-pdf2zh example.pdf -p 1-3,5
+pdf-translator example.pdf -p 1-3,5
 ```
 
 <h3 id="language">ソース言語とターゲット言語を指定</h3>
@@ -208,7 +208,7 @@ pdf2zh example.pdf -p 1-3,5
 [Google Languages Codes](https://developers.google.com/admin-sdk/directory/v1/languages)、[DeepL Languages Codes](https://developers.deepl.com/docs/resources/supported-languages) を参照してください
 
 ```bash
-pdf2zh example.pdf -li en -lo ja
+pdf-translator example.pdf -li en -lo ja
 ```
 
 <h3 id="services">異なるサービスで翻訳</h3>
@@ -243,20 +243,20 @@ For large language models that are compatible with the OpenAI API but not listed
 `-s service` または `-s service:model` を使用してサービスを指定します：
 
 ```bash
-pdf2zh example.pdf -s openai:gpt-4o-mini
+pdf-translator example.pdf -s openai:gpt-4o-mini
 ```
 
 または環境変数でモデルを指定します：
 
 ```bash
 set OPENAI_MODEL=gpt-4o-mini
-pdf2zh example.pdf -s openai
+pdf-translator example.pdf -s openai
 ```
 
 For PowerShell user:
 ```shell
 $env:OPENAI_MODEL = gpt-4o-mini
-pdf2zh example.pdf -s openai
+pdf-translator example.pdf -s openai
 ```
 
 <h3 id="exceptions">例外を指定して翻訳</h3>
@@ -264,13 +264,13 @@ pdf2zh example.pdf -s openai
 正規表現を使用して保持する必要がある数式フォントと文字を指定します：
 
 ```bash
-pdf2zh example.pdf -f "(CM[^RT].*|MS.*|.*Ital)" -c "(\(|\||\)|\+|=|\d|[\u0080-\ufaff])"
+pdf-translator example.pdf -f "(CM[^RT].*|MS.*|.*Ital)" -c "(\(|\||\)|\+|=|\d|[\u0080-\ufaff])"
 ```
 
 デフォルトで `Latex`、`Mono`、`Code`、`Italic`、`Symbol` および `Math` フォントを保持します：
 
 ```bash
-pdf2zh example.pdf -f "(CM[^R]|MS.M|XY|MT|BL|RM|EU|LA|RS|LINE|LCIRCLE|TeX-|rsfs|txsy|wasy|stmary|.*Mono|.*Code|.*Ital|.*Sym|.*Math)"
+pdf-translator example.pdf -f "(CM[^R]|MS.M|XY|MT|BL|RM|EU|LA|RS|LINE|LCIRCLE|TeX-|rsfs|txsy|wasy|stmary|.*Mono|.*Code|.*Ital|.*Sym|.*Math)"
 ```
 
 <h3 id="threads">スレッド数を指定</h3>
@@ -278,7 +278,7 @@ pdf2zh example.pdf -f "(CM[^R]|MS.M|XY|MT|BL|RM|EU|LA|RS|LINE|LCIRCLE|TeX-|rsfs|
 `-t` を使用して翻訳に使用するスレッド数を指定します：
 
 ```bash
-pdf2zh example.pdf -t 1
+pdf-translator example.pdf -t 1
 ```
 
 <h3 id="prompt">カスタム プロンプト</h3>
@@ -286,7 +286,7 @@ pdf2zh example.pdf -t 1
 `--prompt`を使用して、LLMで使用するプロンプトを指定します：
 
 ```bash
-pdf2zh example.pdf -pr prompt.txt
+pdf-translator example.pdf -pr prompt.txt
 ```
 
 
@@ -319,7 +319,7 @@ pdf2zh example.pdf -pr prompt.txt
 ### Python
 
 ```python
-from pdf2zh import translate, translate_stream
+from pdf-translator import translate, translate_stream
 
 params = {"lang_in": "en", "lang_out": "zh", "service": "google", "thread": 4}
 file_mono, file_dual = translate(files=["example.pdf"], **params)[0]
@@ -330,9 +330,9 @@ with open("example.pdf", "rb") as f:
 ### HTTP
 
 ```bash
-pip install pdf2zh[backend]
-pdf2zh --flask
-pdf2zh --celery worker
+pip install pdf-translator[backend]
+pdf-translator --flask
+pdf-translator --celery worker
 ```
 
 ```bash
