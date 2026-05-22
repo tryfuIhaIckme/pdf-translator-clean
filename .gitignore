@@ -1,0 +1,5 @@
+pdf2zh_files/
+pdf_translator_files/
+__pycache__/
+*.pyc
+.env
