@@ -64,7 +64,7 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Byaidu/PDFMathTranslate"
+Homepage = "https://github.com/tryfuIhaIckme/pdf-translator-clean"
 
 [build-system]
 requires = ["hatchling"]
